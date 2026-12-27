@@ -5,7 +5,7 @@ return {
 	-- opts.* corresponds to LazyVim.config.*
 	-- https://www.lazyvim.org/configuration#default-settings
 	opts = {
-		colorscheme = "kanagawa",
+		colorscheme = "jellybeans",
 		defaults = {
 			autocmds = true,
 			keymaps = true,
