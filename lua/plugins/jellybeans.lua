@@ -14,7 +14,8 @@ return {
 					hl[group] = { fg = color }
 				end
 			end
-			set(package_color, { "@module", "@lsp.type.namespace" })
+			set(package_color, { "@module", "@module.builtin", "@lsp.type.namespace" })
+			set(c.koromiko, { "@type.builtin" }) -- the orange of other types
 			set(c.foreground, { "@variable.parameter", "@lsp.type.parameter" })
 			set("#8c8f94", { "Operator", "@operator", "@punctuation.bracket", "@punctuation.delimiter", "@lsp.type.operator" })
 		end,
