@@ -74,8 +74,20 @@ return {
 		vim.treesitter.language.register("cpp", "elkhound")
 	end,
 	config = function()
-		-- Only installs what's missing; runs in the background.
-		require("nvim-treesitter").install(installedLanguages)
+		-- Installs missing parsers, then rebuilds outdated ones, in the background.
+		-- The installed queries are symlinks into the plugin, so a plugin update
+		-- changes them immediately. If :TSUpdate fails or is interrupted, the old
+		-- parser rejects the new queries, which breaks Noice's command line.
+		local treesitter = require("nvim-treesitter")
+		treesitter.install(installedLanguages):await(function()
+			local parsers = require("nvim-treesitter.parsers")
+			-- update() reinstalls a parser without a pinned revision on every call.
+			local pinned = vim.tbl_filter(function(lang)
+				local info = parsers[lang] and parsers[lang].install_info
+				return info ~= nil and info.revision ~= nil
+			end, installedLanguages)
+			treesitter.update(pinned)
+		end)
 
 		-- main has no highlight/indent modules; enable them per buffer.
 		vim.api.nvim_create_autocmd("FileType", {
